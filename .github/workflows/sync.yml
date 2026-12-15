@@ -1,16 +1,14 @@
-name: Sync from easytrashbag.sites.tab.bot
+name: Assemble video parts (manual)
 on:
-  schedule:
-    - cron: "*/30 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  sync:
+  assemble:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble uploaded video parts (repo-only files)
+      - name: Assemble uploaded video parts
         run: |
           set -e
           if [ -d parts ]; then
@@ -20,29 +18,14 @@ jobs:
                 cat $(ls parts/$n.mp4.part* | sort) > assets/$n.mp4
               fi
             done
-            echo "5c27801bf6e2b593e08037217bd73e8fdf23b5ac508726d891ea2e8b629e13a6  assets/easytrash-hero.mp4" | sha256sum -c -
-            echo "f94aee8cdab22095b0b7eb7d165ad8db3e211cad4a32a48c597d51ea6a14f4dd  assets/easytrash-vertical.mp4" | sha256sum -c -
+            echo "27c93ee75c54feead101128741a3640f1e3da9e2ad6929cf80df7f9ea8c9c70e  assets/easytrash-hero.mp4" | sha256sum -c -
+            echo "26832198f19f7c1ee0fd180ce2df5c9ac796bc4ec70a1390a0f724096c873cd5  assets/easytrash-vertical.mp4" | sha256sum -c -
             git rm -r -q parts
+            git config user.name "easytrash-deploy"
+            git config user.email "trusttradeflorida@users.noreply.github.com"
+            git add assets/easytrash-hero.mp4 assets/easytrash-vertical.mp4
+            if ! git diff --cached --quiet; then
+              git commit -m "Assemble EasyTrash v4 promo videos (16:9 + 9:16)"
+              git push
+            fi
           fi
-      - name: Mirror live site
-        run: |
-          set -e
-          SRC=https://easytrashbag.sites.tab.bot
-          rm -rf /tmp/m && mkdir -p /tmp/m && cd /tmp/m
-          wget -q -r -l 3 -p -nH -e robots=off --restrict-file-names=nocontrol --reject-regex '\?' "$SRC/" || true
-          find . -name '*\?*' -delete
-          for p in og.png img/video-poster-tall.webp img/hero-boxes.webp img/hero-boxes-sm.webp order.html; do
-            code=$(curl -s -o /tmp/f -w '%{http_code}' "$SRC/$p"); ct=$(file -b --mime-type /tmp/f)
-            if [ "$code" = "200" ] && [ "$ct" != "text/html" -o "${p##*.}" = "html" ]; then mkdir -p "$(dirname "$p")"; cp /tmp/f "$p"; fi
-          done
-          # never let the mirror touch repo-only video files
-          rm -f /tmp/m/assets/*.mp4
-          # safety: only sync when the live home page looks right
-          test -s index.html && grep -q "easytrash\|Easy Trash\|איזי" index.html && test -s styles.css
-          cd "$GITHUB_WORKSPACE"
-          # no --delete: files that exist only in the repo (assets/*.mp4 etc.) are kept
-          rsync -a --exclude .git --exclude .github --exclude CNAME --exclude .nojekyll --exclude README.md --exclude 'assets/*.mp4' --exclude parts /tmp/m/ ./
-          git config user.name "easytrash-sync"
-          git config user.email "trusttradeflorida@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Sync from easytrashbag.sites.tab.bot"; git push; fi

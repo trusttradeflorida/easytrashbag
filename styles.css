@@ -411,3 +411,14 @@ p.form-thanks{font-weight:700;color:var(--ink);padding:22px}
 .vid-frame video:fullscreen{object-fit:contain;background:#000}
 .vid-frame video:-webkit-full-screen{object-fit:contain;background:#000}
 .vid-frame.is-fs video::-webkit-media-controls{display:flex!important}
+
+/* v6: bright sunlit pulling poster before tap; play on click with sound; unobtrusive corner controls while playing */
+.vid-frame .vid-poster{z-index:3;opacity:1;transition:opacity .28s ease;pointer-events:none}
+.vid-frame.playing .vid-poster{opacity:0}
+.vid-frame .vid-play{display:grid!important;z-index:4;opacity:1;pointer-events:auto;transition:opacity .25s ease,transform .2s ease}
+.vid-frame.playing .vid-play{opacity:0!important;pointer-events:none!important}
+.vid-frame:not(.playing) .vid-sound,.vid-frame:not(.playing) .vid-fs{opacity:0;pointer-events:none}
+.vid-frame.playing .vid-sound{opacity:1;pointer-events:auto}
+.vid-frame.playing .vid-fs{opacity:1;pointer-events:auto;left:auto;top:auto;right:14px;bottom:14px;transform:none;width:44px;height:44px}
+.vid-frame.playing .vid-fs svg{width:20px;height:20px}
+.vid-frame.playing .vid-fs:hover{transform:scale(1.06)}

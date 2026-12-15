@@ -160,48 +160,50 @@ function etSend(subject, fields) {
 (function () {
   var v = document.getElementById("et-video");
   if (!v) return;
-  var w = v.parentNode, b = w.querySelector(".vid-sound"), fsb = w.querySelector(".vid-fs");
-  var desk = !!(window.matchMedia && window.matchMedia("(min-width:701px)").matches), L = desk ? "🔊 לחצו לשמע" : "🔊 הקישו לשמע";
-  if (b) b.textContent = L;
-  v.muted = true; v.defaultMuted = true;
-  function tryPlay() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-  tryPlay();
-  v.addEventListener("playing", function () { w.classList.add("playing"); });
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && v.paused) tryPlay(); });
-  function setOn() { w.classList.add("is-unmuted"); if (b) { b.textContent = "🔇 השתקה"; b.setAttribute("aria-label", "השתקת הסרטון"); } }
-  function sound() { v.muted = false; v.volume = 1; try { v.currentTime = 0; } catch (x) {} tryPlay(); setOn(); }
-  function mute() { v.muted = true; w.classList.remove("is-unmuted"); if (b) { b.textContent = L; b.setAttribute("aria-label", "הפעלת סאונד"); } }
-  var userMuted = false, done1 = false, trying = false;
-  var EV = ["click", "touchend", "keydown", "pointerdown", "mousedown", "touchstart"];
-  function off() { EV.forEach(function (t) { document.removeEventListener(t, first, true); }); }
-  function first(e) {
-    if (done1 || userMuted || trying) return;
-    if ((b && b.contains(e.target)) || (fsb && fsb.contains(e.target))) return;
-    if (!v.muted) { done1 = true; off(); return; }
-    trying = true; v.muted = false; v.volume = 1; try { v.currentTime = 0; } catch (x) {}
-    var p = v.play();
-    var ok = function () { setTimeout(function () { trying = false; if (!v.paused && !v.muted) { done1 = true; off(); setOn(); } else { v.muted = true; tryPlay(); } }, 350); };
-    var bad = function () { trying = false; v.muted = true; tryPlay(); };
-    if (p && p.then) p.then(ok, bad); else ok();
+  var w = v.parentNode, playBtn = w.querySelector(".vid-play"), b = w.querySelector(".vid-sound"), fsb = w.querySelector(".vid-fs");
+  var isTall = !!(window.matchMedia && window.matchMedia("(max-width:700px)").matches);
+  var srcUrl = w.getAttribute(isTall ? "data-src-tall" : "data-src-wide");
+  var posterUrl = isTall ? "img/video-poster-tall.webp?v=6" : "img/video-poster.webp?v=6";
+  v.poster = posterUrl;
+  function ensureSrc() { if (!v.getAttribute("src") && srcUrl) v.src = srcUrl; }
+  function updateSoundUI() {
+    if (!b) return;
+    if (v.muted) { b.textContent = "🔊 הפעלת שמע"; b.setAttribute("aria-label", "הפעלת סאונד"); w.classList.remove("is-unmuted"); }
+    else { b.textContent = "🔇 השתקה"; b.setAttribute("aria-label", "השתקת הסרטון"); w.classList.add("is-unmuted"); }
   }
-  EV.forEach(function (t) { document.addEventListener(t, first, true); });
-  if (b) b.addEventListener("click", function (e) { e.stopPropagation(); if (v.muted) { done1 = true; off(); sound(); } else { userMuted = true; mute(); } });
-  // the center button: open full screen, from the start, with sound
+  function startPlay() {
+    ensureSrc();
+    v.muted = false; v.volume = 1;
+    try { if (v.ended) v.currentTime = 0; } catch (x) {}
+    w.classList.add("playing");
+    updateSoundUI();
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { v.muted = true; updateSoundUI(); var p2 = v.play(); if (p2 && p2.catch) p2.catch(function () {}); });
+  }
+  w.addEventListener("click", function (e) {
+    if ((b && b.contains(e.target)) || (fsb && fsb.contains(e.target))) return;
+    if (!w.classList.contains("playing") || v.paused) { startPlay(); }
+    else { v.pause(); w.classList.remove("playing"); }
+  });
+  if (playBtn) playBtn.addEventListener("click", function (e) { e.stopPropagation(); startPlay(); });
+  if (b) b.addEventListener("click", function (e) { e.stopPropagation(); v.muted = !v.muted; if (!v.muted) v.volume = 1; updateSoundUI(); });
   if (fsb) fsb.addEventListener("click", function (e) {
-    e.stopPropagation(); done1 = true; off(); v.muted = false; v.volume = 1; try { v.currentTime = 0; } catch (x) {} tryPlay(); setOn();
+    e.stopPropagation(); ensureSrc();
+    if (v.paused) startPlay();
     if (v.requestFullscreen) { v.requestFullscreen().catch(function () { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); }); }
     else if (v.webkitEnterFullscreen) { v.webkitEnterFullscreen(); }
     else if (v.webkitRequestFullscreen) { v.webkitRequestFullscreen(); }
   });
-  // native controls (incl. the close / exit button) only while full screen
-  function fsc() { var on = (document.fullscreenElement || document.webkitFullscreenElement) === v; v.controls = on; w.classList.toggle("is-fs", on); }
-  document.addEventListener("fullscreenchange", fsc); document.addEventListener("webkitfullscreenchange", fsc);
-  v.addEventListener("webkitendfullscreen", function () { v.controls = false; tryPlay(); });
-  // one click anywhere on the video restarts it from the start with sound
-  w.addEventListener("click", function (e) { if ((b && b.contains(e.target)) || (fsb && fsb.contains(e.target))) return; if (v.muted) { done1 = true; off(); sound(); } });
+  v.addEventListener("ended", function () { w.classList.remove("playing"); try { v.currentTime = 0; } catch (x) {} });
+  function onFs() {
+    var fs = !!(document.fullscreenElement || document.webkitFullscreenElement || v.webkitDisplayingFullscreen);
+    w.classList.toggle("is-fs", fs); v.controls = fs;
+  }
+  document.addEventListener("fullscreenchange", onFs);
+  document.addEventListener("webkitfullscreenchange", onFs);
+  v.addEventListener("webkitbeginfullscreen", function () { w.classList.add("is-fs"); v.controls = true; });
+  v.addEventListener("webkitendfullscreen", function () { w.classList.remove("is-fs"); v.controls = false; });
 })();
-
-// ---- order form (order.html, Nov 10): emails the order to easytrashbag@gmail.com through FormSubmit ----
 (function () {
   var form = document.getElementById("order-form");
   if (!form) return;

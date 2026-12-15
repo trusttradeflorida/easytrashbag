@@ -422,3 +422,8 @@ p.form-thanks{font-weight:700;color:var(--ink);padding:22px}
 .vid-frame.playing .vid-fs{opacity:1;pointer-events:auto;left:auto;top:auto;right:14px;bottom:14px;transform:none;width:44px;height:44px}
 .vid-frame.playing .vid-fs svg{width:20px;height:20px}
 .vid-frame.playing .vid-fs:hover{transform:scale(1.06)}
+
+/* v7: video-first hero above the fold on mobile & desktop (clears fixed top header cleanly) */
+.vid-sec.vid-sec-top{padding:118px 0 32px;background:linear-gradient(180deg,#e9faf4 0%,#f7fdfb 72%,#fff 100%)}
+@media (min-width:880px){.vid-sec.vid-sec-top{padding:128px 0 42px}.vid-sec.vid-sec-top .vid-frame{max-width:960px}}
+@media (max-width:700px){.vid-sec.vid-sec-top{padding:114px 0 24px}.vid-sec.vid-sec-top .vid-frame{max-width:min(350px,calc((100svh - 156px) * 9 / 16))}}

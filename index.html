@@ -14,7 +14,7 @@
 <meta property="og:image" content="og.png">
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 <script src="script.js?v=6" defer></script>
 </head>
 <body>
@@ -31,6 +31,18 @@
  </div>
 </header>
 <main id="main">
+<section class="vid-sec vid-sec-top" aria-label="סרטון EasyTrash">
+ <div class="wrap">
+  <!-- VIDEO SPOT: put the files at assets/easytrash-hero.mp4 (16:9, desktop) and assets/easytrash-vertical.mp4 (9:16, phone), or put full video URLs in data-src-wide / data-src-tall below. Until a file exists the poster + play button show and a tap does nothing. -->
+  <div class="vid-frame" data-src-wide="assets/easytrash-hero.mp4?v=4" data-src-tall="assets/easytrash-vertical.mp4?v=4">
+   <video id="et-video" playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-label="סרטון EasyTrash"></video>
+   <picture class="vid-poster"><source media="(max-width: 700px)" srcset="img/video-poster-tall.webp?v=6"><img src="img/video-poster.webp?v=6" width="1280" height="720" alt="EasyTrash — מושכים שקית והבאה כבר מוכנה" fetchpriority="high"></picture>
+   <button class="vid-play" type="button" aria-label="הפעלת הסרטון"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg></button>
+   <button class="vid-sound" type="button" aria-label="השתקת הסרטון">🔇 השתקה</button>
+   <button class="vid-fs" type="button" aria-label="צפייה במסך מלא"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button>
+  </div>
+ </div>
+</section>
 <section class="hero">
  <div class="hero-bg" aria-hidden="true"></div>
  <div class="wrap hero-in">
@@ -53,18 +65,6 @@
    <div class="hero-cube"><div class="hero-disc" aria-hidden="true"></div><picture><source media="(max-width: 700px)" srcset="img/hero-boxes-sm.webp"><img src="img/hero-boxes.webp" width="1200" height="752" alt="שלוש אריזות EasyTrash: קטן, בינוני וגדול" fetchpriority="high"></picture></div>
    <figcaption class="hero-tag fl-tag"><strong>3 גדלים</strong><span>20 שקיות בכל אריזה</span></figcaption>
   </figure>
- </div>
-</section>
-<section class="vid-sec" aria-label="סרטון EasyTrash">
- <div class="wrap">
-  <!-- VIDEO SPOT: put the files at assets/easytrash-hero.mp4 (16:9, desktop) and assets/easytrash-vertical.mp4 (9:16, phone), or put full video URLs in data-src-wide / data-src-tall below. Until a file exists the poster + play button show and a tap does nothing. -->
-  <div class="vid-frame" data-src-wide="assets/easytrash-hero.mp4?v=4" data-src-tall="assets/easytrash-vertical.mp4?v=4">
-   <video id="et-video" playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" aria-label="סרטון EasyTrash"></video>
-   <picture class="vid-poster"><source media="(max-width: 700px)" srcset="img/video-poster-tall.webp?v=6"><img src="img/video-poster.webp?v=6" width="1280" height="720" alt="EasyTrash — מושכים שקית והבאה כבר מוכנה"></picture>
-   <button class="vid-play" type="button" aria-label="הפעלת הסרטון"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg></button>
-   <button class="vid-sound" type="button" aria-label="השתקת הסרטון">🔇 השתקה</button>
-   <button class="vid-fs" type="button" aria-label="צפייה במסך מלא"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button>
-  </div>
  </div>
 </section>
 <section id="why" class="sec sec-mint">

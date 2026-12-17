@@ -427,3 +427,31 @@ p.form-thanks{font-weight:700;color:var(--ink);padding:22px}
 .vid-sec.vid-sec-top{padding:118px 0 32px;background:linear-gradient(180deg,#e9faf4 0%,#f7fdfb 72%,#fff 100%)}
 @media (min-width:880px){.vid-sec.vid-sec-top{padding:128px 0 42px}.vid-sec.vid-sec-top .vid-frame{max-width:960px}}
 @media (max-width:700px){.vid-sec.vid-sec-top{padding:114px 0 24px}.vid-sec.vid-sec-top .vid-frame{max-width:min(350px,calc((100svh - 156px) * 9 / 16))}}
+
+/* v8: comparison table (שקיות אשפה רגילות vs. מערכת EasyTrash) */
+.sec-compare{background:#fff}
+.cmp-card{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-lg);overflow:hidden}
+.cmp-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cmp-table th,.cmp-table td{width:50%;vertical-align:middle;text-align:start}
+.cmp-table thead th{padding:18px 14px;font-size:16px;font-weight:800;line-height:1.3;border-bottom:2px solid var(--line)}
+.cmp-col-old{background:#f7fafa;color:var(--ink2)}
+.cmp-col-et{background:linear-gradient(180deg,#e4f7f1 0%,#d7f2ea 100%);color:var(--teal-d);border-inline-start:2px solid #b8e6d9}
+.cmp-th-title{display:block}
+.cmp-pill{display:inline-block;background:var(--teal);color:#fff;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;margin-bottom:5px;letter-spacing:.01em}
+.cmp-table tbody tr+tr td{border-top:1px solid var(--line)}
+.cmp-table tbody td{padding:15px 12px;font-size:15px;line-height:1.45}
+.cmp-old{background:#fbfdfd;color:var(--ink2);font-weight:500}
+.cmp-et{background:#f3fcf9;color:var(--ink);font-weight:700;border-inline-start:2px solid #c5ebe0}
+.cmp-old,.cmp-et{position:relative;padding-inline-start:38px!important}
+.cmp-ico{position:absolute;inset-inline-start:11px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
+.cmp-ico svg{width:12px;height:12px}
+.cmp-ico-no{background:#edf1f1;color:#839799}
+.cmp-ico-yes{background:var(--teal);color:#fff;box-shadow:0 3px 8px -2px rgba(11,143,134,.45)}
+@media (min-width:700px){
+ .cmp-table thead th{padding:22px 26px;font-size:21px}
+ .cmp-pill{font-size:12.5px;padding:3px 11px;margin-bottom:6px}
+ .cmp-table tbody td{padding:20px 26px;font-size:17.5px}
+ .cmp-old,.cmp-et{padding-inline-start:62px!important}
+ .cmp-ico{inset-inline-start:22px;width:26px;height:26px}
+ .cmp-ico svg{width:15px;height:15px}
+}

@@ -451,9 +451,9 @@ p.form-thanks{font-weight:700;color:var(--ink);padding:22px}
  .cmp-ico svg{width:15px;height:15px}
 }
 
-/* v12: Compact top-centered Hero matching Dell & wide desktop above-the-fold + Video on section 2 with mint-teal backdrop */
+/* v13: Compact top-centered Hero card matching laptop sketch + full-screen Hero backdrop on tall monitors so Video starts strictly on Section 2 */
 @media (min-width:900px){
- .hero{padding:28px 0 108px}
+ .hero{padding:28px 0 84px;min-height:calc(100svh - 104px)}
  .hero .wrap{width:min(1080px,100% - 48px)}
  .hero-in{gap:32px;align-items:center}
  .hero-copy{padding:24px 28px}

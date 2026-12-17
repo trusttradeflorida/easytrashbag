@@ -451,7 +451,7 @@ p.form-thanks{font-weight:700;color:var(--ink);padding:22px}
  .cmp-ico svg{width:15px;height:15px}
 }
 
-/* v13: Compact top-centered Hero card matching laptop sketch + full-screen Hero backdrop on tall monitors so Video starts strictly on Section 2 */
+/* v14: Remove legacy -104px/-56px overlap on .vid-sec; compact top-centered Hero on Screen 1, Video cleanly on Section 2 */
 @media (min-width:900px){
  .hero{padding:28px 0 84px;min-height:calc(100svh - 104px)}
  .hero .wrap{width:min(1080px,100% - 48px)}
@@ -463,6 +463,7 @@ p.form-thanks{font-weight:700;color:var(--ink);padding:22px}
  .hero .chips{margin:16px 0 0}
 }
 .vid-sec{
+ margin-top:0!important;
  padding:56px 0 60px;
  background:
   radial-gradient(65% 60% at 15% 20%,#cfeee3 0%,rgba(207,238,227,0) 70%),
@@ -472,5 +473,5 @@ p.form-thanks{font-weight:700;color:var(--ink);padding:22px}
  border-bottom:1px solid rgba(11,143,134,.08);
 }
 @media (min-width:880px){
- .vid-sec{padding:78px 0 84px}
+ .vid-sec{margin-top:0!important;padding:78px 0 84px}
 }

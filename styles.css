@@ -451,11 +451,9 @@ p.form-thanks{font-weight:700;color:var(--ink);padding:22px}
  .cmp-ico svg{width:15px;height:15px}
 }
 
-/* v10: Clean full first-screen Hero only; Video sits on second section with rich mint/teal side background */
-.hero{padding:42px 0 58px}
-@media (min-width:880px){
- .hero{min-height:calc(100svh - 92px);display:flex;align-items:center;padding:86px 0 96px}
- .hero .wrap{width:100%}
+/* v11: Exact v8 centered Hero proportions & top placement; Video cleanly below on section 2 with mint-teal backdrop */
+@media (min-width:900px){
+ .hero{padding:64px 0 135px}
 }
 .vid-sec{
  padding:56px 0 60px;

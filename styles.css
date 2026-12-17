@@ -451,9 +451,16 @@ p.form-thanks{font-weight:700;color:var(--ink);padding:22px}
  .cmp-ico svg{width:15px;height:15px}
 }
 
-/* v11: Exact v8 centered Hero proportions & top placement; Video cleanly below on section 2 with mint-teal backdrop */
+/* v12: Compact top-centered Hero matching Dell & wide desktop above-the-fold + Video on section 2 with mint-teal backdrop */
 @media (min-width:900px){
- .hero{padding:64px 0 135px}
+ .hero{padding:28px 0 108px}
+ .hero .wrap{width:min(1080px,100% - 48px)}
+ .hero-in{gap:32px;align-items:center}
+ .hero-copy{padding:24px 28px}
+ .hero .eyebrow{margin:0 0 10px;font-size:14px;padding:5px 12px}
+ .hero h1{font-size:clamp(32px,3.2vw,46px);line-height:1.08}
+ .hero .lead{margin:12px 0 18px;font-size:clamp(16px,1.35vw,18.5px);line-height:1.5}
+ .hero .chips{margin:16px 0 0}
 }
 .vid-sec{
  padding:56px 0 60px;

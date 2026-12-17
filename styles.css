@@ -451,17 +451,7 @@ p.form-thanks{font-weight:700;color:var(--ink);padding:22px}
  .cmp-ico svg{width:15px;height:15px}
 }
 
-/* v14: Remove legacy -104px/-56px overlap on .vid-sec; compact top-centered Hero on Screen 1, Video cleanly on Section 2 */
-@media (min-width:900px){
- .hero{padding:28px 0 84px;min-height:calc(100svh - 104px)}
- .hero .wrap{width:min(1080px,100% - 48px)}
- .hero-in{gap:32px;align-items:center}
- .hero-copy{padding:24px 28px}
- .hero .eyebrow{margin:0 0 10px;font-size:14px;padding:5px 12px}
- .hero h1{font-size:clamp(32px,3.2vw,46px);line-height:1.08}
- .hero .lead{margin:12px 0 18px;font-size:clamp(16px,1.35vw,18.5px);line-height:1.5}
- .hero .chips{margin:16px 0 0}
-}
+/* v15: Keep 100% original spread-out Hero proportions; only place .vid-sec cleanly below with mint-teal backdrop */
 .vid-sec{
  margin-top:0!important;
  padding:56px 0 60px;

@@ -423,11 +423,6 @@ p.form-thanks{font-weight:700;color:var(--ink);padding:22px}
 .vid-frame.playing .vid-fs svg{width:20px;height:20px}
 .vid-frame.playing .vid-fs:hover{transform:scale(1.06)}
 
-/* v7: video-first hero above the fold on mobile & desktop (clears fixed top header cleanly) */
-.vid-sec.vid-sec-top{padding:118px 0 32px;background:linear-gradient(180deg,#e9faf4 0%,#f7fdfb 72%,#fff 100%)}
-@media (min-width:880px){.vid-sec.vid-sec-top{padding:128px 0 42px}.vid-sec.vid-sec-top .vid-frame{max-width:960px}}
-@media (max-width:700px){.vid-sec.vid-sec-top{padding:114px 0 24px}.vid-sec.vid-sec-top .vid-frame{max-width:min(350px,calc((100svh - 156px) * 9 / 16))}}
-
 /* v8: comparison table (שקיות אשפה רגילות vs. מערכת EasyTrash) */
 .sec-compare{background:#fff}
 .cmp-card{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-lg);overflow:hidden}
@@ -454,4 +449,50 @@ p.form-thanks{font-weight:700;color:var(--ink);padding:22px}
  .cmp-old,.cmp-et{padding-inline-start:62px!important}
  .cmp-ico{inset-inline-start:22px;width:26px;height:26px}
  .cmp-ico svg{width:15px;height:15px}
+}
+
+/* v9: Hero first (kitchen bin + 3 packs) with Video inline immediately underneath on first scroll */
+.hero{padding:12px 0 40px}
+.hero-in{gap:12px}
+.hero-copy{padding:15px 15px}
+.eyebrow{margin:0 0 8px;font-size:13.5px;padding:4px 11px}
+.lead{margin:8px 0 14px}
+.chips{margin:12px 0 0}
+.vid-sec{position:relative;z-index:2;padding:0 0 42px;margin-top:-28px;background:transparent}
+.vid-sec .vid-frame{max-width:920px}
+@media (max-width:430px){
+ .top-in{gap:8px}
+ .logo{font-size:22px}
+ .btn-head{padding:7px 12px;font-size:14.5px;min-height:38px}
+ .menu-btn{width:42px;height:42px}
+}
+@media (max-width:879px){
+ .hero-copy{border-radius:18px}
+ .hero h1{font-size:clamp(28px,7.8vw,40px);line-height:1.12}
+ .hero .lead{font-size:15.5px;line-height:1.48;margin:8px 0 12px}
+ .hero .cta-row{gap:8px;flex-wrap:nowrap}
+ .hero .btn-xl{flex:1 1 auto;min-height:46px;padding:10px 14px;font-size:16.5px}
+ .hero .btn-ghost{flex:0 0 auto;min-height:46px;padding:10px 16px;font-size:15px}
+ .hero .chips{margin:10px 0 0;gap:6px}
+ .hero .chips li{padding:4px 9px;font-size:12.5px}
+ .hero .chips .lico{width:16px;height:16px}
+ .hero-float{aspect-ratio:1/0.82;margin-top:2px;max-width:305px}
+ .hero-float .fl-tag{padding:6px 11px;border-radius:12px;bottom:2%}
+ .hero-float .fl-tag strong{font-size:15px}
+ .hero-float .fl-tag span{font-size:12px}
+}
+@media (max-width:700px){
+ .vid-sec{padding:0 0 36px;margin-top:-28px}
+ .vid-sec .vid-frame{max-width:min(340px,calc(100vw - 40px))}
+}
+@media (min-width:880px){
+ .hero{padding:26px 0 86px}
+ .hero-in{gap:36px}
+ .hero-copy{padding:26px 30px}
+ .eyebrow{margin:0 0 12px;font-size:15px;padding:6px 14px}
+ .hero h1{font-size:clamp(36px,4.2vw,56px)}
+ .hero .lead{margin:12px 0 18px;font-size:clamp(17.5px,1.5vw,20px)}
+ .hero .chips{margin:16px 0 0}
+ .hero-float{max-width:560px}
+ .vid-sec{padding:0 0 56px;margin-top:-64px}
 }
